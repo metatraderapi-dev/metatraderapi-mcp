@@ -1,0 +1,71 @@
+{
+  "name": "metatraderapi-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.metatraderapi-dev/metatraderapi-mcp",
+  "description": "MCP server for MetaTrader API (metatraderapi.net): read MT4 and MT5 accounts, quotes and history from Claude, Cursor and other MCP clients; trading is opt-in.",
+  "license": "MIT",
+  "author": "metatraderapi.net <support@metatraderapi.net>",
+  "homepage": "https://www.metatraderapi.net/mt5-api/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/metatraderapi-dev/metatraderapi-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/metatraderapi-dev/metatraderapi-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "metatrader",
+    "metatrader-api",
+    "mt4",
+    "mt5",
+    "mt5-api",
+    "forex",
+    "trading",
+    "claude",
+    "cursor"
+  ],
+  "type": "module",
+  "bin": {
+    "metatraderapi-mcp": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "start": "node dist/cli.js",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "metatraderapi": "^1.0.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "tsup": "^8.5.1",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

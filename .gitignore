@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+coverage/
+# The lockfile is not committed while the `metatraderapi` SDK is linked locally (see README, Development).
+package-lock.json

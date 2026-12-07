@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.metatraderapi-dev/metatraderapi-mcp",
+  "title": "MetaTrader API",
+  "description": "Read MT4/MT5 accounts, positions, quotes, candles and history via metatraderapi.net. Trading opt-in.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.metatraderapi.net/mt5-api/",
+  "repository": {
+    "url": "https://github.com/metatraderapi-dev/metatraderapi-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "metatraderapi-mcp",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "MTAPI_KEY",
+          "description": "API key from the metatraderapi.net dashboard (mt5api_...)",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "MTAPI_ACCOUNT_ID",
+          "description": "Default account id (UUID); tools can also take account_id per call",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        },
+        {
+          "name": "MTAPI_ALLOW_TRADING",
+          "description": "Set to true to enable the order send/modify/close tools. Default false (read-only).",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "boolean",
+          "default": "false",
+          "choices": ["true", "false"]
+        }
+      ]
+    }
+  ]
+}
